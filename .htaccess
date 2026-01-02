@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. Redirect to clean URLs (Remove .html from visible URL)
+RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
+RewriteRule ^ /%1 [NC,L,R=301]
+
+# 2. Internal rewrite to .html files (Map clean URL to .html file)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [NC,L]
